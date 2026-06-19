@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>가상 세계관 아카이브 & 위키</title>
+  <!-- Google Fonts for premium typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@500;700;900&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+  <!-- FontAwesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-light">
+
+  <!-- Left Sidebar Navigation -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <i class="fa-solid fa-compass-drafting brand-icon"></i>
+      <span class="brand-name">Aetherium Wiki</span>
+    </div>
+    
+    <nav class="sidebar-nav">
+      <ul>
+        <li><a href="#welcome" class="nav-link active" data-section="welcome"><i class="fa-solid fa-home"></i> 웰컴 배너</a></li>
+        <li><a href="#factions" class="nav-link" data-section="factions"><i class="fa-solid fa-shield-halved"></i> 세력 / 국가</a></li>
+        <li><a href="#characters" class="nav-link" data-section="characters"><i class="fa-solid fa-users"></i> 인물 도감</a></li>
+        <li><a href="#lore" class="nav-link" data-section="lore"><i class="fa-solid fa-book-open"></i> 역사 및 기록</a></li>
+      </ul>
+    </nav>
+
+    <!-- Theme & Background Customizer inside Sidebar -->
+    <div class="sidebar-customizer">
+      <div class="customizer-title"><i class="fa-solid fa-sliders"></i> 아카이브 스타일 설정</div>
+      
+      <!-- Built-in Themes -->
+      <div class="setting-group">
+        <label>기본 스타일 프리셋</label>
+        <div class="theme-preset-grid">
+          <button class="theme-btn active" data-preset="light" title="라이트 에테르"><i class="fa-solid fa-sun"></i> 라이트</button>
+          <button class="theme-btn" data-preset="dark-fantasy" title="다크 판타지"><i class="fa-solid fa-moon"></i> 판타지</button>
+          <button class="theme-btn" data-preset="cyberpunk" title="사이버펑크"><i class="fa-solid fa-bolt"></i> 사이버</button>
+          <button class="theme-btn" data-preset="cthulhu" title="크툴루 미스터리"><i class="fa-solid fa-eye"></i> 크툴루</button>
+        </div>
+      </div>
+
+      <!-- Dynamic Custom Background Color -->
+      <div class="setting-group">
+        <label for="custom-bg-color">배경색 직접 조율 (실시간 반영)</label>
+        <div class="color-picker-wrapper">
+          <input type="color" id="custom-bg-color" value="#f8fafc">
+          <span id="color-hex-val">#f8fafc</span>
+        </div>
+      </div>
+      
+      <!-- Reset to Default Button -->
+      <button class="reset-settings-btn" id="reset-settings"><i class="fa-solid fa-rotate-left"></i> 설정 초기화</button>
+    </div>
+
+    <!-- Quick Creator CTA -->
+    <button class="sidebar-create-btn" id="open-create-modal-btn">
+      <i class="fa-solid fa-plus-circle"></i> 새로운 정보 등록
+    </button>
+    
+    <!-- CSV Export Button -->
+    <button class="sidebar-csv-btn" id="export-csv-btn" style="margin-top: 0.5rem;">
+      <i class="fa-solid fa-file-csv"></i> 설정 백업 (CSV 저장)
+    </button>
+  </aside>
+
+  <!-- Mobile Top Header Bar -->
+  <header class="mobile-header">
+    <div class="mobile-brand">
+      <i class="fa-solid fa-compass-drafting brand-icon"></i>
+      <span>Aetherium</span>
+    </div>
+    <button class="hamburger-menu" id="hamburger-menu" aria-label="메뉴 열기">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="main-content">
+    
+    <!-- WELCOME / INTRO SECTION -->
+    <section id="welcome-section" class="content-section active">
+      <div class="welcome-hero">
+        <div class="hero-glow"></div>
+        <div class="hero-content">
+          <span class="hero-subtitle">ARCHIVE OF THE UNKNOWN WORLD</span>
+          <h1 class="hero-title">에테리움 세계관 연대기</h1>
+          <p class="hero-description">
+            끝없는 우주와 다중 차원을 가로지르는 가상의 세계관 아카이브입니다. 
+            다양한 세력들의 흥망성쇠, 세상을 움직이는 다채로운 영웅들의 일대기, 
+            그리고 역사의 이면에 감춰진 기록들을 지금 탐험하고 여러분만의 설정을 추가해 보세요.
+          </p>
+          <div class="hero-actions">
+            <button class="hero-btn primary" onclick="document.querySelector('[data-section=characters]').click()"><i class="fa-solid fa-magnifying-glass"></i> 아카이브 탐험하기</button>
+            <button class="hero-btn secondary" id="hero-create-btn"><i class="fa-solid fa-feather"></i> 새로운 설정 집필하기</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick stats / Summary cards -->
+      <div class="welcome-stats">
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fa-solid fa-shield-halved"></i></div>
+          <div class="stat-info">
+            <h3 id="stat-factions-count">0</h3>
+            <p>세력 및 국가</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+          <div class="stat-info">
+            <h3 id="stat-characters-count">0</h3>
+            <p>기록된 인물</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fa-solid fa-book-open"></i></div>
+          <div class="stat-info">
+            <h3 id="stat-lores-count">0</h3>
+            <p>역사적 기록</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FACTIONS SECTION -->
+    <section id="factions-section" class="content-section">
+      <div class="section-header">
+        <h2 class="section-title"><i class="fa-solid fa-shield-halved"></i> 세력 및 국가 (Factions)</h2>
+        <p class="section-subtitle">세계관의 패권을 쥐고 흔드는 정당, 연합 및 비밀 결사대</p>
+      </div>
+
+      <div class="factions-grid" id="factions-list">
+        <!-- Dynamic content will load here -->
+      </div>
+    </section>
+
+    <!-- CHARACTERS SECTION -->
+    <section id="characters-section" class="content-section">
+      <div class="section-header">
+        <h2 class="section-title"><i class="fa-solid fa-users"></i> 인물 도감 (Characters)</h2>
+        <p class="section-subtitle">역사의 흐름 속에 뚜렷한 발자국을 남긴 전설적인 영웅들과 악당들</p>
+        
+        <!-- Interactive Search & Filtering -->
+        <div class="filter-controls">
+          <div class="search-box-wrapper">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input type="text" id="character-search" placeholder="인물 이름, 태그, 세력 검색...">
+            <button class="clear-search-btn" id="clear-search" style="display:none;"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+          
+          <div class="tags-filter-bar" id="characters-tag-filters">
+            <button class="tag-filter-btn active" data-filter="all">전체보기</button>
+            <!-- Tags will be dynamically generated here -->
+          </div>
+        </div>
+      </div>
+
+      <div class="characters-grid" id="characters-list">
+        <!-- Dynamic character cards will load here -->
+      </div>
+    </section>
+
+    <!-- LORE SECTION -->
+    <section id="lore-section" class="content-section">
+      <div class="section-header">
+        <h2 class="section-title"><i class="fa-solid fa-book-open"></i> 역사 및 기록 (Lore)</h2>
+        <p class="section-subtitle">잃어버린 시간의 조각들과 세상을 관통하는 연대기 기록</p>
+      </div>
+
+      <div class="lore-timeline" id="lore-list">
+        <!-- Dynamic timeline of lores will load here -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- CREATE ENTRY MODAL -->
+  <div class="modal-overlay" id="create-modal">
+    <div class="modal-container creation-modal-container">
+      <button class="modal-close-btn" id="close-create-modal" aria-label="닫기">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="modal-header">
+        <h2><i class="fa-solid fa-feather"></i> 새로운 정보 기록하기</h2>
+        <p>가상의 세계관 설정을 직접 타이핑하여 아카이브에 영구히 소장해 보세요.</p>
+      </div>
+      
+      <form id="creation-form" class="creation-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="entry-type">기록 종류 *</label>
+            <select id="entry-type" required>
+              <option value="character">인물 (Character)</option>
+              <option value="faction">세력 / 국가 (Faction)</option>
+              <option value="lore">역사 / 기록 (Lore)</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label for="entry-title" id="lbl-entry-title">이름 *</label>
+            <input type="text" id="entry-title" placeholder="인물 또는 단체 명칭을 입력하세요" required>
+          </div>
+        </div>
+
+        <div class="form-group character-fields">
+          <label for="entry-faction">소속 세력 *</label>
+          <input type="text" id="entry-faction" placeholder="예: 아발론 제국, 그림자 길드 (없으면 '무소속')">
+        </div>
+
+        <div class="form-group lore-fields" style="display:none;">
+          <label for="entry-period">사건 연도 / 시대 *</label>
+          <input type="text" id="entry-period" placeholder="예: 신기원 402년, 제1의 번영기">
+        </div>
+
+        <div class="form-group">
+          <label for="entry-tags">태그 (쉼표로 구분)</label>
+          <input type="text" id="entry-tags" placeholder="예: 마법사, 기사, 비밀조직, 연대기">
+        </div>
+
+        <div class="form-group">
+          <label for="entry-description">한 줄 요약 (카드 요약) *</label>
+          <input type="text" id="entry-description" placeholder="리스트 카드에 노출될 간단한 요약 한 줄을 작성해 주세요" required>
+        </div>
+
+        <div class="form-group">
+          <label for="entry-content">상세 설정 기술 *</label>
+          <textarea id="entry-content" rows="6" placeholder="세밀한 세계관 설명, 성격, 뒷이야기 등을 자유롭게 타이핑하세요..." required></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn-cancel" id="btn-cancel-create">취소</button>
+          <button type="submit" class="btn-submit"><i class="fa-solid fa-bookmark"></i> 설정 보관함에 저장</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- DETAIL DISPLAY MODAL -->
+  <div class="modal-overlay" id="detail-modal">
+    <div class="modal-container detail-modal-container" id="detail-modal-container">
+      <button class="modal-close-btn" id="close-detail-modal" aria-label="닫기">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="detail-header-accent" id="detail-accent-bar"></div>
+      
+      <div class="detail-modal-body">
+        <div class="detail-meta">
+          <span class="detail-badge" id="detail-badge">IN-DEPTH ARCHIVE</span>
+          <span class="detail-subtext" id="detail-subtitle">세력 소속</span>
+        </div>
+        
+        <h2 class="detail-title" id="detail-title">인물 이름</h2>
+        
+        <div class="detail-tags" id="detail-tags">
+          <!-- Dynamically populated tags -->
+        </div>
+
+        <hr class="detail-divider">
+        
+        <div class="detail-main-text" id="detail-description">
+          짧은 설명 요약이 드가는 곳
+        </div>
+
+        <div class="detail-full-content" id="detail-content">
+          상세 설정 및 풀 텍스트 내용이 채워집니다.
+        </div>
+      </div>
+      
+      <div class="detail-modal-footer">
+        <button class="btn-delete-entry" id="delete-entry-btn"><i class="fa-solid fa-trash-can"></i> 이 기록 삭제</button>
+        <button class="btn-close-accent" id="close-detail-modal-btn">기록 확인 완료</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Javascript entry point -->
+  <script src="app.js"></script>
+</body>
+</html>
